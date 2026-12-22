@@ -2,8 +2,20 @@ import type { MetadataRoute } from "next"
 import { source } from "@/lib/source"
 import { blogSource } from "@/lib/blog-source"
 import { absoluteUrl } from "@/lib/seo"
+import { COMPETITORS } from "@/lib/compare"
 
-const staticRoutes = ["/", "/ui", "/blog", "/pricing", "/about", "/faqs", "/terms", "/privacy"]
+const staticRoutes = [
+  "/",
+  "/ui",
+  "/blog",
+  "/pricing",
+  "/compare",
+  ...COMPETITORS.map((c) => `/compare/${c.slug}`),
+  "/about",
+  "/faqs",
+  "/terms",
+  "/privacy",
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()

@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { Analytics } from "@vercel/analytics/next";
 import { siteMetadata } from "@/lib/seo";
-import { organizationJsonLd, softwareApplicationJsonLd } from "@/lib/json-ld";
+import { organizationJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { JsonLd } from "@/components/json-ld";
 import { RedditPixel } from "@/components/reddit-pixel";
 import "./globals.css";
@@ -20,7 +20,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.url),
-  title: "Mr. Doge | Sports Data API, AI Predictions and Open-source components",
+  title: {
+    default: "Mr. Doge | Sports Data API, AI Predictions and Open-source components",
+    // Docs pages are titled "Quickstart", "Odds"...: the brand ties them to the site in results.
+    template: "%s | Mr. Doge",
+  },
   description:
     "Real-time sports odds, live match data, and AI-powered predictions via a typed SDK with native WebSocket support.",
 };
@@ -37,7 +41,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <JsonLd data={[organizationJsonLd(), softwareApplicationJsonLd()]} />
+        <JsonLd data={[websiteJsonLd(), organizationJsonLd(), softwareApplicationJsonLd()]} />
         <RootProvider>{children}</RootProvider>
         <Analytics />
         <RedditPixel />

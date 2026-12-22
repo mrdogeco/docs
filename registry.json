@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "mrdoge-ui",
-  "homepage": "https://mrdoge.co",
+  "homepage": "https://www.mrdoge.co",
   "items": [
     {
       "name": "match-card",

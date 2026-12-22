@@ -3,6 +3,7 @@
   "icon": "Compass",
   "pages": [
     "index",
+    "ai-agents",
     "nextjs",
     "node",
     "express",

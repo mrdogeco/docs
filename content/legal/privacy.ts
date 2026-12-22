@@ -292,7 +292,7 @@ export const privacyData: LegalData = {
       contact: {
         email: "privacy@mrdoge.co",
         support: "support@mrdoge.co",
-        website: "https://mrdoge.co",
+        website: "https://www.mrdoge.co",
       },
       note: "For specific privacy or data protection inquiries, please use privacy@mrdoge.co. For general support, use support@mrdoge.co.",
     },

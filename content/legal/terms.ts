@@ -309,7 +309,7 @@ export const termsData: LegalData = {
       content: "For questions, concerns, or support regarding these Terms of Service, please contact us at:",
       contact: {
         email: "support@mrdoge.co",
-        website: "https://mrdoge.co",
+        website: "https://www.mrdoge.co",
       },
     },
   ],

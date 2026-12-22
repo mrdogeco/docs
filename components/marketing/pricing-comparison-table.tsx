@@ -1,13 +1,12 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Check } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { COMPETITORS } from "@/lib/compare"
 
-// Deliberately no named competitors: we don't have verified, current
-// pricing/feature data for any specific provider, and getting a
-// competitor's own product wrong in a public comparison is a real
-// accuracy (and legal) risk. "Typical sports data APIs" instead
-// describes well-known patterns in this space generally, not any one
-// company's actual offering.
+// General patterns, no named competitors here: named comparisons live on
+// /compare/<slug>, where each claim is sourced from the provider's own
+// pages and dated (lib/compare.ts).
 const ROWS = [
   {
     feature: "Typed SDK (Node, browser, React Native)",
@@ -87,6 +86,18 @@ export function PricingComparisonTable() {
           </tbody>
         </table>
       </div>
+
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        Comparing with a specific provider?{" "}
+        {COMPETITORS.map((c, i) => (
+          <span key={c.slug}>
+            {i > 0 && " · "}
+            <Link href={`/compare/${c.slug}`} className="font-medium text-foreground underline underline-offset-4 hover:no-underline">
+              {c.name}
+            </Link>
+          </span>
+        ))}
+      </p>
     </section>
   )
 }

@@ -37,7 +37,7 @@ export function InstallTabs({ name }: { name: string }) {
               <Tab key={runner.value} value={runner.value}>
                 <pre className="overflow-x-auto rounded-lg bg-fd-secondary p-4 text-sm">
                   <code>
-                    {runner.command} shadcn@latest add https://mrdoge.co/r/{name}.json
+                    {runner.command} shadcn@latest add https://www.mrdoge.co/r/{name}.json
                   </code>
                 </pre>
               </Tab>

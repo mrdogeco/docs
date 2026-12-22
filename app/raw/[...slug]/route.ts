@@ -15,7 +15,11 @@ export async function GET(
   const content = fs.readFileSync(page.absolutePath, "utf-8")
 
   return new Response(content, {
-    headers: { "content-type": "text/markdown; charset=utf-8" },
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      // For agents (linked from llms.txt), not search: the docs page is the indexed copy.
+      "x-robots-tag": "noindex",
+    },
   })
 }
 

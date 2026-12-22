@@ -13,6 +13,7 @@ const LINK_GROUPS = [
       { title: "Components", href: "/ui" },
       { title: "Blog", href: "/blog" },
       { title: "Pricing", href: "/pricing" },
+      { title: "Compare", href: "/compare" },
     ],
   },
   {

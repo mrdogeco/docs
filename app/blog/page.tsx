@@ -45,7 +45,7 @@ export default function BlogIndexPage() {
           {posts.length === 0 ? (
             <p className="text-muted-foreground">No posts yet — check back soon.</p>
           ) : (
-            posts.map((post) => <PostCard key={post.url} post={post} />)
+            posts.map((post, i) => <PostCard key={post.url} post={post} eager={i === 0} />)
           )}
         </div>
       </section>

@@ -15,14 +15,23 @@ function formatDate(date: string): string {
   return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
 }
 
-export function PostCard({ post }: { post: PostCardData }) {
+/** `eager`: the first card's cover is above the fold (the page's largest paint), so it loads right away. */
+export function PostCard({ post, eager = false }: { post: PostCardData; eager?: boolean }) {
   return (
     <Link
       href={post.url}
       className="block overflow-hidden rounded-2xl border transition-colors hover:bg-muted/50"
     >
       <div className="relative aspect-[1200/630] w-full overflow-hidden bg-muted">
-        <Image src={post.image} alt="" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+        <Image
+          src={post.image}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 768px, 100vw"
+          className="object-cover"
+          loading={eager ? "eager" : undefined}
+          fetchPriority={eager ? "high" : undefined}
+        />
       </div>
       <div className="p-6">
         <time dateTime={post.date} className="text-sm text-muted-foreground">

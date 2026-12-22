@@ -1,0 +1,70 @@
+---
+title: Build with AI agents
+description: Hand one prompt to Claude Code, Codex or Cursor and get a live sports app running in a minute.
+icon: Bot
+---
+
+The fastest way to start with the Mr. Doge SDK is to let your coding agent
+do it. The prompt below has everything it needs: which package to install,
+where to read the docs, and what to build.
+
+## The prompt
+
+<PromptBlock />
+
+<AgentActions />
+
+The agent asks for your API key if `MRDOGE_API_KEY` isn't set.
+[Create one in the dashboard](https://dashboard.mrdoge.co/keys); every
+plan starts with a 7-day free trial.
+
+<Callout type="info">
+  **Open in Claude Code** opens a new Claude Code terminal with the prompt
+  filled in; press Enter to start. It works once you've used Claude Code on
+  that machine. Otherwise, copy the prompt into any agent.
+</Callout>
+
+## Install the Mr. Doge skill
+
+The prompt gets you started; the skill keeps your agent accurate as you
+build more: authentication for browsers, odds and typed markets, AI
+recommendations, live bet tracking, tiers and common pitfalls. Claude
+Code loads it automatically whenever you work with Mr. Doge.
+
+For the current project:
+
+<SkillCommand />
+
+For every project, put it in your home folder instead:
+
+```bash
+mkdir -p ~/.claude/skills/mrdoge && curl -fsSL https://www.mrdoge.co/skills/mrdoge/SKILL.md -o ~/.claude/skills/mrdoge/SKILL.md
+```
+
+The skill is a single markdown file at
+[mrdoge.co/skills/mrdoge/SKILL.md](https://www.mrdoge.co/skills/mrdoge/SKILL.md),
+so you can read exactly what it tells your agent.
+
+## Any other agent
+
+Point it at [mrdoge.co/llms.txt](https://www.mrdoge.co/llms.txt): an index of
+every docs page, written for language models. Each page is also available
+as plain markdown at `https://www.mrdoge.co/raw/<page>`, for example
+[/raw/quickstart](https://www.mrdoge.co/raw/quickstart).
+
+## Tips
+
+- Keep the API key in an environment variable. In browser apps the key stays
+  on your server and the browser uses short-lived tokens; ask your agent to
+  follow the [Next.js guide](/docs/guides/nextjs) pattern.
+- Odds, AI recommendations and live bet tracking need the Business tier. On a
+  lower tier those calls return `forbidden`, see [tiers](/docs/concepts/tiers).
+- Ask for the next step in plain words: "add the odds for each match", "show
+  Mr. Doge's AI picks", "turn it into a Next.js page". The skill covers all of it.
+
+## Next
+
+<Cards>
+  <Card href="/docs/quickstart" title="Quickstart →" description="The same app, written by hand, step by step." />
+  <Card href="/docs/reference/live-tracking" title="Markets & live tracking →" description="Typed markets and live won/lost for any bet." />
+</Cards>

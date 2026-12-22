@@ -6,7 +6,7 @@ import type { Metadata } from "next"
 // keywords tag since ~2009, it's dead weight.
 export const siteMetadata = {
   name: "Mr. Doge",
-  url: "https://mrdoge.co",
+  url: "https://www.mrdoge.co",
   contact: "support@mrdoge.co",
   twitter: "@mrdogeapp",
 }
@@ -32,7 +32,8 @@ export function buildMetadata({ title, description, path = "/", image }: BuildMe
   const imageUrl = absoluteUrl(image ?? ogImagePath({ title, description }))
 
   return {
-    title,
+    // Titles that already name the brand ("Pricing | Mr. Doge API") skip the "| Mr. Doge" template.
+    title: title.includes(siteMetadata.name) ? { absolute: title } : title,
     description,
     alternates: {
       canonical: pageUrl,

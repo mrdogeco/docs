@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Check, Copy } from "lucide-react"
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock"
+import { Tab, Tabs } from "fumadocs-ui/components/tabs"
+import { AgentActions, PromptBlock, SkillCommand, useCopy } from "./agent-actions"
 
 const INSTALL_COMMAND = "npm i @mrdoge/node"
 
@@ -40,16 +41,12 @@ function TsIcon() {
 }
 
 function InstallCommand() {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy(INSTALL_COMMAND)
 
   return (
     <button
       type="button"
-      onClick={() => {
-        navigator.clipboard.writeText(INSTALL_COMMAND)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1500)
-      }}
+      onClick={copy}
       className="group mx-auto flex max-w-md items-center justify-between gap-3 rounded-full border bg-muted px-5 py-2.5 font-mono text-sm text-foreground/90 transition-colors hover:bg-muted/70"
     >
       <span>
@@ -72,19 +69,34 @@ export function SdkQuickstart() {
           Quick start
         </span>
         <h2 className="text-3xl font-semibold tracking-tight">
-          From zero to a full app in five minutes.
+          From zero to live data in a minute.
         </h2>
         <p className="mx-auto max-w-2xl text-muted-foreground">
-          Install one package. Mint an API key. You&apos;re streaming.
+          Hand the prompt to your agent, or install one package and write it yourself.
         </p>
       </div>
 
-      <div className="mt-8">
-        <InstallCommand />
-      </div>
-
       <div className="mx-auto mt-8 max-w-3xl">
-        <DynamicCodeBlock lang="ts" code={CODE_SAMPLE} codeblock={{ title: "index.ts", icon: <TsIcon /> }} />
+        <Tabs items={["With your agent", "By hand"]}>
+          <Tab value="With your agent">
+            <div className="flex flex-col gap-5">
+              <PromptBlock />
+              <AgentActions />
+              <div className="flex flex-col gap-2">
+                <p className="text-sm text-muted-foreground">
+                  Using Claude Code? Install the Mr. Doge skill so it knows the whole SDK, not just this prompt:
+                </p>
+                <SkillCommand />
+              </div>
+            </div>
+          </Tab>
+          <Tab value="By hand">
+            <div className="flex flex-col gap-6">
+              <InstallCommand />
+              <DynamicCodeBlock lang="ts" code={CODE_SAMPLE} codeblock={{ title: "index.ts", icon: <TsIcon /> }} />
+            </div>
+          </Tab>
+        </Tabs>
       </div>
 
       <div className="mt-8 flex justify-center">

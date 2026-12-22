@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mrdoge.co">mrdoge.co</a> •
-  <a href="https://mrdoge.co/ui">Docs</a> •
+  <a href="https://www.mrdoge.co">mrdoge.co</a> •
+  <a href="https://www.mrdoge.co/ui">Docs</a> •
   <a href="https://x.com/mrdogeapp">@mrdogeapp</a>
 </p>
 
@@ -34,10 +34,10 @@ Requires a project with Tailwind CSS and the shadcn/ui CLI configured
 (`npx shadcn@latest init`). Then:
 
 ```bash
-npx shadcn@latest add https://mrdoge.co/r/match-card.json
+npx shadcn@latest add https://www.mrdoge.co/r/match-card.json
 ```
 
-**[mrdoge.co/ui](https://mrdoge.co/ui)** has the full component list,
+**[mrdoge.co/ui](https://www.mrdoge.co/ui)** has the full component list,
 live previews, props, and install commands for everything — components,
 hooks, and adapters. That's the source of truth; this README doesn't
 duplicate it.

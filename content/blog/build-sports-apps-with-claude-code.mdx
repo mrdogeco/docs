@@ -1,0 +1,119 @@
+---
+title: Build a Live Sports App with Claude Code and Mr. Doge
+description: One prompt, one API key, a few minutes. How to build live scores, odds and AI picks with Claude Code (or any coding agent) and the Mr. Doge SDK.
+date: "2026-12-22"
+tags: ["tutorial", "ai", "claude"]
+author: Mr. Doge Team
+image: /assets/mrdoge-blog-claude.jpg
+---
+
+Most new projects start the same way now: you open a coding agent and
+describe what you want. So we made Mr. Doge easy for agents to build
+with. You hand Claude Code one prompt, and a few minutes later you have a
+working app streaming live soccer scores.
+
+This post walks through it: the prompt, what Claude does with it, the
+Mr. Doge skill, and the prompts to take it further.
+
+<Steps>
+
+<Step>
+
+## Get an API key
+
+Create a key in the [dashboard](https://dashboard.mrdoge.co/keys). Every
+plan starts with a 7-day free trial. Live scores need Growth; odds, AI
+picks and live bet tracking need Business.
+
+Set it in your shell so the agent never has to see it in the chat:
+
+```bash
+export MRDOGE_API_KEY=sk_live_...
+```
+
+</Step>
+
+<Step>
+
+## Hand Claude Code the prompt
+
+Open Claude Code in an empty folder and give it this prompt:
+
+<PromptBlock />
+
+<AgentActions />
+
+**Open in Claude Code** opens a Claude Code terminal with the prompt
+already filled in; press Enter to start. It works with Codex and Cursor
+too: copy the prompt and paste it in.
+
+</Step>
+
+<Step>
+
+## What happens next
+
+The prompt points Claude at [mrdoge.co/llms.txt](https://www.mrdoge.co/llms.txt),
+an index of every docs page written for language models. From there it
+reads the pages it needs as plain markdown, then:
+
+1. installs `@mrdoge/node`;
+2. writes one file that lists today's live matches with `matches.list`;
+3. subscribes with `matches.subscribeLive` and prints every update;
+4. runs it.
+
+You end up with live scores in your terminal, updating as goals go in,
+over a WebSocket instead of a polling loop.
+
+</Step>
+
+<Step>
+
+## Install the Mr. Doge skill
+
+The prompt gets you to a first live feed. For everything after that,
+install the Mr. Doge skill: a single markdown file Claude Code loads
+whenever you work with Mr. Doge. It covers authentication for browser
+apps, odds and typed markets, AI recommendations, live bet tracking,
+which plan each feature needs, and the common mistakes to avoid.
+
+<SkillCommand />
+
+That installs it for the current project. To use it everywhere, put it
+in `~/.claude/skills/mrdoge/` instead. You can
+[read the whole file](https://www.mrdoge.co/skills/mrdoge/SKILL.md)
+first; it's short.
+
+</Step>
+
+<Step>
+
+## Keep going in plain words
+
+With the skill installed, ask for the next step the way you'd ask a
+teammate:
+
+- "Add the live odds for each match."
+- "Show Mr. Doge's AI picks for today, with their reasoning."
+- "Track this bet live and tell me when it's won or lost."
+- "Turn it into a Next.js page with a live scoreboard."
+
+Each one maps to a part of the SDK the skill describes: `odds.list` and
+`marketsByName` for typed markets, `ai.recommendations.list` for picks,
+`selections.subscribe` for live won / lost tracking, and `@mrdoge/react`
+hooks for the UI.
+
+</Step>
+
+</Steps>
+
+## Tips
+
+- **Keep the key out of the browser.** In a web app, the key stays on your
+  server and the browser gets short-lived tokens. Ask Claude to follow the
+  [Next.js guide](/docs/guides/nextjs) pattern.
+- **A `forbidden` error means a plan limit, not a bug.** Odds, AI picks and
+  live bet tracking need Business; see [tiers](/docs/concepts/tiers).
+- **Prefer reading by hand?** The [quickstart](/docs/quickstart) builds the
+  same app step by step, and the [AI agents guide](/docs/guides/ai-agents)
+  has everything from this post in one page.

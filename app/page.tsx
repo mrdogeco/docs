@@ -14,9 +14,9 @@ import { SdkCta } from "@/components/marketing/sdk-cta"
 import { Footer } from "@/components/marketing/footer"
 
 export const metadata: Metadata = buildMetadata({
-  title: "Mr. Doge | Sports Odds API with AI Predictions",
+  title: "Mr. Doge | Sports Data and Live Odds API with AI Predictions",
   description:
-    "Real-time sports odds, live match data, and AI-powered predictions via a typed SDK with native WebSocket support for Node, browsers, and React Native. Free 7-day trial.",
+    "Sports data API with live odds, live scores and AI predictions. Typed SDK with WebSocket streaming; build with Claude Code, Codex or Cursor. 7-day free trial.",
   path: "/",
 })
 

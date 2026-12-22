@@ -22,6 +22,16 @@ export function organizationJsonLd() {
   }
 }
 
+/** The site's name for search results (the name shown above the result, and sitelinks). */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteMetadata.name,
+    url: siteMetadata.url,
+  }
+}
+
 export function softwareApplicationJsonLd() {
   return {
     "@context": "https://schema.org",

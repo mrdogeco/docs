@@ -4,17 +4,17 @@ import { Button } from "@/components/ui/button"
 import { bungee } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { GithubStarButton } from "./github-star-button"
-import { SunglassesScene } from "./sunglasses-scene"
+import { AgentActions } from "./agent-actions"
+import { AgentTerminal } from "./agent-terminal"
 import Grainient from "./grainient"
 
 // Same font treatment as mrdoge.ai/developers' hero title: Bungee
 // display font, uppercase, tight leading.
 const TITLE_CLASSNAME = cn(bungee.className, "uppercase leading-[0.88] tracking-tight")
 
-// Full-bleed hero: the fluid blob background fills the whole section
-// (not boxed into a card), with the sunglasses, title, and description
-// stacked on top — one big hero moment instead of a card floating in a
-// section.
+// Full-bleed hero: the fluid blob background fills the whole section,
+// with the title, the agent quickstart (open in Claude Code / copy the
+// prompt) and a scripted agent session building with the SDK.
 export function SdkHero() {
   return (
     <>
@@ -45,29 +45,25 @@ export function SdkHero() {
           className="hidden dark:block"
         />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-3 pt-16 pb-20 text-center sm:px-6 sm:pt-12 sm:pb-16">
-          <div className="h-40 w-full max-w-2xs sm:h-72 sm:max-w-lg">
-            <SunglassesScene zoom={1.6} />
-          </div>
-
-          <h1 className={cn("text-balance text-5xl font-bold tracking-tight text-black sm:text-8xl", TITLE_CLASSNAME)}>
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-3 pt-16 pb-20 text-center sm:px-6 sm:pt-20 sm:pb-24">
+          <h1 className={cn("text-balance text-4xl font-bold tracking-tight text-black sm:text-6xl", TITLE_CLASSNAME)}>
             The <span className="text-[#EC4899] dark:text-[#FFFFFF] drop-shadow-xs drop-shadow-black/50">odds</span> in
             <br />
             your favor
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-relaxed text-black/80">
-            Matches, live odds, stats, AI predictions and insights. Native WebSocket support. Typed end to end.
+            Build sports apps with your AI agent. Live odds, scores and AI predictions, typed end to end.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button
-              asChild
-              size="lg"
-              className="rounded-full bg-black px-6 py-3 text-white shadow-lg hover:bg-black/90"
-            >
+          <AgentActions tone="light" className="mt-8" />
+
+          {/* Phones: edge to edge, square corners (the section's px-3 is cancelled out). */}
+          <AgentTerminal className="-mx-3 mt-10 w-auto max-w-3xl self-stretch rounded-none border-x-0 sm:mx-0 sm:w-full sm:self-center sm:rounded-xl sm:border-x" />
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild variant="ghost" className="rounded-full text-black hover:bg-black/5">
               <Link href="/docs">Read the docs</Link>
             </Button>
-
             <GithubStarButton />
           </div>
         </div>

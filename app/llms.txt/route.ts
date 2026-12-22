@@ -20,6 +20,11 @@ export function GET() {
 
 > Real-time sports odds, live match data, and AI-powered predictions via a typed SDK with native WebSocket support.
 
+## For agents
+
+- [Mr. Doge skill](${absoluteUrl("/skills/mrdoge/SKILL.md")}): SKILL.md for Claude Code: packages, auth, core calls, typed markets, live tracking, pitfalls.
+- Any docs page as markdown: ${absoluteUrl("/raw/<page>")} (e.g. ${absoluteUrl("/raw/quickstart")}).
+
 ## SDK Docs
 
 ${sdkPages.map(toLink).join("\n")}
@@ -28,10 +33,14 @@ ${sdkPages.map(toLink).join("\n")}
 
 > Not an npm package. mrdoge-ui is a shadcn/ui-compatible registry:
 > components are copy-paste source code, installed one at a time with
-> \`npx shadcn@latest add https://mrdoge.co/r/<component>.json\`. Browse
+> \`npx shadcn@latest add https://www.mrdoge.co/r/<component>.json\`. Browse
 > the full list, live previews, and props at ${absoluteUrl("/ui")}.
 
 ${uiPages.map(toLink).join("\n")}
+
+## Comparisons
+
+- [Compare sports data and odds APIs](${absoluteUrl("/compare")}): Mr. Doge vs The Odds API, SportsDataIO, OpticOdds and OddsJam.
 
 ## Blog
 
