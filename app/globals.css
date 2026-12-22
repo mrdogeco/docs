@@ -206,3 +206,10 @@
 #nd-sidebar a[href*="instagram.com"] svg {
   @apply size-4!;
 }
+
+/* The theme switch's buttons get no pointer cursor by default. Set here, not via the layout's
+   themeSwitch.className, which replaces fumadocs' own placement classes (ms-auto in the sidebar). */
+[data-theme-toggle],
+[data-theme-toggle] * {
+  cursor: pointer;
+}

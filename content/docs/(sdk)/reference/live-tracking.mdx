@@ -1,0 +1,209 @@
+---
+title: Markets & live tracking
+description: Typed soccer markets, selections, and live won/lost for any bet, pushed as the match moves.
+---
+
+Soccer markets with a known meaning come typed: a friendly name per
+market, and a decoded `side` and `point` on every line. A bet on one of
+them is a `Selection`, and the server tracks any selection live: won,
+lost or still open, how far along it is, and its count so far. It's the
+same grading that settles bets, so what you show is what settles.
+
+<Callout type="info">
+  Typed markets, `Selection`, `evaluate` and `progressAt` are available on
+  every tier (they're types and pure functions). `selections.subscribe`
+  requires the **Business tier**. Since `0.5.0`.
+</Callout>
+
+## Soccer markets
+
+| Name | Sysnames | Sides | Notes |
+|---|---|---|---|
+| `matchResult` | `SOCCER_MATCH_RESULT`, `SOCCER_MATCH_RESULT_PRELIVE` | `home`, `draw`, `away` | 90 minutes |
+| `doubleChance` | `SOCCER_DOUBLE_CHANCE` | `homeOrDraw`, `homeOrAway`, `drawOrAway` | 90 minutes |
+| `totalGoals` | `SOCCER_UNDER_OVER`, `SOCCER_UNDER_OVER_PRELIVE` | `over`, `under` | with `point` |
+| `btts` | `SOCCER_BOTH_TEAMS_TO_SCORE` | `yes`, `no` | Both teams to score |
+| `firstHalfResult` | `SOCCER_FIRST_HALF_RESULT` | `home`, `draw`, `away` | First half |
+| `firstHalfTotalGoals` | `SOCCER_FIRST_HALF_UNDER_OVER` | `over`, `under` | First half, with `point` |
+| `totalCorners` | `SOCCER_CORNERS_UNDER_OVER` | `over`, `under` | with `point` |
+| `firstHalfTotalCorners` | `SOCCER_CORNERS_FIRST_HALF_UNDER_OVER` | `over`, `under` | First half, with `point` |
+| `totalYellowCards` | `SOCCER_YELLOW_CARDS_UNDER_OVER` | `over`, `under` | with `point` |
+| `totalCardPoints` | `SOCCER_POINT_CARDS_UNDER_OVER` | `over`, `under` | Booking points, with `point` |
+
+Full-match markets settle on the 90 minutes: when a match goes to extra
+time they're decided at the end of normal time, and shootout goals never
+count. Booking points are yellow 1, red 2, and a player sent off counts 2
+in total (a second yellow isn't added on top), 90 minutes only. The
+catalog is exported as `SOCCER_MARKETS`.
+
+## Typed markets: `marketsByName`
+
+`odds.list` and `odds.subscribe` return every market on a match. Markets
+in the catalog carry `name`, and each of their lines a decoded `side` and
+`point`. `marketsByName` indexes them by name, fully typed:
+
+```ts
+import { marketsByName } from "@mrdoge/client";
+
+const markets = marketsByName(await mrdoge.odds.list({ matchId }));
+
+const under25 = markets.totalGoals?.lines.find(
+  (line) => line.side === "under" && line.point === 2.5,
+);
+markets.btts?.lines; // side: "yes" | "no"
+markets.matchResult?.lines; // side: "home" | "draw" | "away"
+```
+
+Your editor autocompletes the market names, and each market's `side`
+values. Markets outside the catalog are still in the `odds.list` array,
+with `name: null`; `marketsByName` leaves them out.
+
+## Selections
+
+A `Selection` is what a bet is on, independent of language and bookmaker
+codes:
+
+```ts
+type Selection = {
+  matchId: string;
+  market: "totalGoals" | "btts" | /* ...every catalog name */;
+  side: /* the market's sides, e.g. "over" | "under" */;
+  point?: number | null; // required for totals
+};
+
+const bet: Selection = { matchId, market: "totalGoals", side: "under", point: 2.5 };
+```
+
+Every AI recommendation carries its own as `recommendation.selection`.
+To build one from a market sysname and line code (your own bet slips,
+stored bets), use `selectionOf`:
+
+```ts
+import { selectionOf } from "@mrdoge/client";
+
+selectionOf(matchId, "SOCCER_UNDER_OVER", "U", 2.5);
+// { matchId, market: "totalGoals", side: "under", point: 2.5 }
+```
+
+## `selections.subscribe`
+
+Live evaluations for up to 50 selections per subscription, across any
+matches: yours, your users' bets, recommendations. The snapshot holds one
+`Evaluation` per selection, in order; `selection.upd` pushes
+`{ index, evaluation }` whenever one changes, up to and including its
+final result.
+
+```ts
+import { progressAt } from "@mrdoge/client";
+
+const sub = await mrdoge.selections.subscribe({
+  selections: [
+    { matchId, market: "totalGoals", side: "under", point: 2.5 },
+    { matchId, market: "matchResult", side: "home" },
+  ],
+});
+
+sub.snapshot.forEach((evaluation, i) => render(i, evaluation));
+sub.on("selection.upd", ({ index, evaluation }) => render(index, evaluation));
+
+function render(index: number, evaluation: Evaluation | null) {
+  if (!evaluation) return; // not kicked off yet
+  const fill = progressAt(evaluation); // 0..1
+  const color = evaluation.trend === "winning" ? "green" : "red";
+  // evaluation.state: "won" | "lost" | "push" once decided, null while open
+}
+```
+
+**Params:**
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `selections` | `Selection[]` | 1 to 50 |
+| `locale` | `string` | Optional |
+
+**Returns:** `Subscription<"selections.subscribe">`, see
+[subscriptions](/docs/reference/subscriptions).
+
+**Push events:** `selection.upd` (`{ index: number; evaluation: Evaluation | null }`).
+
+## The `Evaluation` shape
+
+```ts
+type Evaluation = {
+  /** Decided result; null while the bet is still open. */
+  state: "won" | "lost" | "push" | null;
+  /** How far along, 0..1: the count toward the line for totals, half per
+   *  side that scored for BTTS, the share of the period played for results
+   *  and double chance. 1 once decided. */
+  progress: number;
+  /** How it stands right now, decided or not. */
+  trend: "winning" | "losing" | "push";
+  /** Line bets only: the count so far and the line. */
+  count?: { current: number; line: number };
+  /** Time-filled bets only: lets `progressAt` advance `progress` between pushes. */
+  clock?: { elapsedSeconds: number; referenceTime: string | null; scopeSeconds: number };
+};
+```
+
+An evaluation is `null` before kickoff and while a match has no stats yet.
+Over/under bets are decided as soon as the line is passed (an over wins,
+an under loses), BTTS "yes" as soon as both teams have scored, and
+everything else at the end of its period.
+
+### Time fills: `progressAt`
+
+Results and double chance fill with the match clock, which moves every
+second while nothing changes. Pushes come when the state, trend or count
+changes, or the fill moves another 5%; in between, render
+`progressAt(evaluation)` instead of `evaluation.progress`:
+
+```ts
+setInterval(() => setFill(progressAt(evaluation)), 1000);
+```
+
+### Evaluate locally: `evaluate`
+
+The server evaluates with the same pure function the SDK exports, so you
+can evaluate any selection against a `Match` you already have (for
+example from `matches.subscribe`), with no extra subscription:
+
+```ts
+import { evaluate } from "@mrdoge/client";
+
+const evaluation = evaluate(bet, match); // Evaluation | null
+```
+
+`selections.subscribe` is still the source of truth: it can include data
+your copy of the match doesn't have yet.
+
+## React: `useSelection`
+
+`@mrdoge/react` wraps it in a hook. Every component showing the same bet
+shares one subscription:
+
+```tsx
+import { useSelection, useProgress } from "@mrdoge/react";
+
+function LiveBet({ selection }: { selection: Selection }) {
+  const evaluation = useSelection(selection); // undefined while loading
+  const progress = useProgress(evaluation); // keeps time fills moving
+
+  if (!evaluation) return <BetRow selection={selection} />;
+  return (
+    <BetRow
+      selection={selection}
+      fill={progress}
+      tone={evaluation.state ?? evaluation.trend}
+      count={evaluation.count?.current}
+    />
+  );
+}
+```
+
+## Next
+
+<Cards>
+  <Card href="/docs/reference/odds" title="Odds →" description="The markets and lines these names and sides describe." />
+  <Card href="/docs/reference/recommendations" title="AI Recommendations →" description="Every pick carries its selection." />
+  <Card href="/docs/concepts/tiers" title="Tiers →" description="selections.subscribe requires Business." />
+</Cards>

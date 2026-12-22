@@ -196,7 +196,8 @@ AppState.addEventListener("change", (state) => {
 
 `pingOrReconnect()`:
 
-- No-ops when the socket is healthy.
+- Checks a socket that looks open with a quick ping, and replaces it if it
+  doesn't answer (since 0.4.5; a socket can die without closing).
 - Fires a reconnect when the socket is dead but no reconnect is in flight
   (e.g. iOS killed the WS during background and the loop hadn't picked it
   up yet).

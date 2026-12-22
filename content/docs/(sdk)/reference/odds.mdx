@@ -90,6 +90,10 @@ type Market = {
   id: string;
   /** Market sysname, e.g. "SOCCER_MATCH_RESULT", "SOCCER_UNDER_OVER". */
   betType: string;
+  /** Localized market name, e.g. "Match Result". */
+  displayName: string;
+  /** Catalog name for soccer markets with a known meaning ("totalGoals", "btts"...); null otherwise. Since 0.5.0. */
+  name?: SoccerMarketKey | null;
   lines: Line[];
 };
 
@@ -104,8 +108,16 @@ type Line = {
   isAvailable: boolean;
   /** ISO timestamp of the last odds update. Prelive: per-line DB write time. Live: feed ingestion time. */
   updatedAt?: string;
+  /** What the line bets on, for catalog markets: "over" / "under", "home" / "draw" / "away", "yes" / "no"... Since 0.5.0. */
+  side?: string | null;
+  /** The total's line (2.5) for over/under lines. Since 0.5.0. */
+  point?: number | null;
 };
 ```
+
+For catalog markets, skip the codes: `marketsByName(markets)` indexes
+them by name with each market's sides typed. See
+[Markets & live tracking](/docs/reference/live-tracking).
 
 ## Filtering by `betTypes`
 

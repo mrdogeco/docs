@@ -1,0 +1,44 @@
+---
+title: Changelog
+description: What changed in each SDK release.
+---
+
+Every release so far is additive: nothing was renamed or removed, so
+existing code keeps working on newer versions. The packages are released
+together (`@mrdoge/protocol`, `@mrdoge/http`, `@mrdoge/client`,
+`@mrdoge/node`), with `@mrdoge/react` on its own version line.
+
+## 0.5.0 (`@mrdoge/react` 0.3.0)
+
+**Typed soccer markets and live bet tracking.** See
+[Markets & live tracking](/docs/reference/live-tracking).
+
+- `Market.name`: the catalog name of soccer markets with a known meaning
+  (`totalGoals`, `btts`, `matchResult`...), and `Line.side` / `Line.point`
+  decoded on their lines.
+- `marketsByName(markets)`: markets indexed by name, with each market's
+  sides typed.
+- `Selection`: what a bet is on (`{ matchId, market, side, point }`), and
+  `Recommendation.selection` on every AI recommendation.
+- `selections.subscribe` (Business): live won / lost / progress / count for
+  any selections, pushed as the match moves, up to the final result.
+- `evaluate(selection, match)` and `progressAt(evaluation)`: the same
+  evaluation, as pure functions.
+- `@mrdoge/react`: `useSelection(selection)` and `useProgress(evaluation)`.
+
+## 0.4.5
+
+- **Connection liveness.** The client pings a quiet connection and replaces
+  a socket that stopped answering (a laptop waking from sleep, a network
+  switch), then resubscribes with fresh snapshots. `pingOrReconnect()` now
+  checks an open socket instead of trusting it.
+- `Recommendation.marketSysname` and `Recommendation.outcomeCode`: what a
+  pick bets on, independent of language (`"SOCCER_UNDER_OVER"` + `"U"`).
+- `SoccerStats.cardPoints`: booking points per side, counted the way card
+  points markets settle.
+
+**Behavior change: full time.** A match reports `status: "completed"` as
+soon as it ends, but stays in live subscriptions for a few minutes while
+late data arrives (a last-minute corner or card), then `match.del` is
+sent. Treat `completed` as final for the result; stats can still update
+until `match.del`.

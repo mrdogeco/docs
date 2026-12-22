@@ -81,7 +81,7 @@ const match = await mrdoge.matches.get({ id: "match_abc123" });
 | `select` | `MatchDetailSelect` | Field selector |
 | `locale` | `string` | Localization |
 
-**Returns:** `MatchDetail`, includes stats, markets, and current clock.
+**Returns:** `MatchDetail`, includes stats, timeline, and current clock. Markets come from [`odds.list`](/docs/reference/odds).
 
 ## `matches.trending`
 
@@ -315,6 +315,13 @@ type SoccerStats = {
   homePossession?: number; awayPossession?: number;  // 0–1 fraction
   homeExpectedGoals?: number; awayExpectedGoals?: number;
   injuryMinutes?: number;
+  // Settlement-grade numbers (Pair = { home: number; away: number })
+  halfTimeScore?: Pair;       // once the first half is over
+  regulationScore?: Pair;     // 90' score, for matches that went to extra time
+  firstHalfCorners?: Pair;
+  regulationCorners?: Pair;
+  penaltyShootout?: Pair;     // shootout score; never part of homeScore / awayScore
+  cardPoints?: Pair;          // booking points: yellow 1, red 2, sent-off player 2 in total, 90' (0.4.5)
   // Player-level (StatPlayer[] = { name, value }[])
   homePlayersGoals?: StatPlayer[]; awayPlayersGoals?: StatPlayer[];
   homePlayersAssists?: StatPlayer[]; awayPlayersAssists?: StatPlayer[];

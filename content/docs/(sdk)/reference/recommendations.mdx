@@ -82,6 +82,9 @@ type Recommendation = {
   match?: Match;                    // optionally embedded summary
   marketId: string;
   betItemId?: string | null;
+  marketSysname?: string | null;    // e.g. "SOCCER_UNDER_OVER" (0.4.5)
+  outcomeCode?: string | null;      // the line's code, e.g. "U" (0.4.5)
+  selection?: Selection | null;     // what it bets on, for live tracking (0.5.0)
   outcome: string;                  // localized, see Localization below
   odds: number;                     // decimal odds at pick time
   point?: number | null;            // handicap line, e.g. 2.5
@@ -95,6 +98,11 @@ type Recommendation = {
   createdAt: string;                // ISO 8601
 };
 ```
+
+Use `selection` to track a pick live with
+[`selections.subscribe`](/docs/reference/live-tracking#selectionssubscribe),
+and `marketSysname` + `outcomeCode` (not `outcome`, which is display text
+in the requested language) to match a pick to its line in `odds.list`.
 
 ## Localization
 
