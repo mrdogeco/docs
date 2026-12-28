@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Check, Copy, SquareTerminal } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { pillClass } from "./pill"
 import { AGENT_PROMPT, SKILL_INSTALL_COMMAND, claudeCodeDeepLink } from "@/lib/agent-prompt"
 
 /** Copies `text`, with the same check-icon feedback as the install command. */
@@ -43,12 +44,7 @@ export function AgentActions({ tone = "default", className }: { tone?: "default"
         <button
           type="button"
           onClick={copy}
-          className={cn(
-            "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-6 text-sm font-medium transition-colors",
-            light
-              ? "border-black/15 bg-white/70 text-black backdrop-blur hover:bg-white/90"
-              : "bg-muted text-foreground hover:bg-muted/70",
-          )}
+          className={pillClass(light ? "light" : "default")}
         >
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
           {copied ? "Copied" : "Copy prompt"}

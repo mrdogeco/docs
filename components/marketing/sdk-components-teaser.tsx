@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { MatchCard } from "@/registry/mrdoge-ui/match-card/match-card"
 import { matchToMatchCardPropsWithOdds } from "@/lib/mrdoge-adapters/match-card"
 import type { ShowcaseMatch } from "@/lib/mrdoge-server"
+import { pillClass } from "./pill"
 
 // Quick teaser for mrdoge-ui, the companion component library. Same
 // MatchCard rendered on the /ui gallery itself (components/home-gallery.tsx),
@@ -29,7 +29,8 @@ export function SdkComponentsTeaser({ showcases }: { showcases: (ShowcaseMatch |
         </p>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-xl flex-col gap-4">
+      {/* A list across the section's full width, like every other section. */}
+      <div className="mt-10 flex flex-col gap-4">
         {showcases
           .filter((showcase): showcase is ShowcaseMatch => showcase !== null)
           .map((showcase) => {
@@ -45,12 +46,10 @@ export function SdkComponentsTeaser({ showcases }: { showcases: (ShowcaseMatch |
       </div>
 
       <div className="mt-8 flex justify-center">
-        <Button asChild variant="outline" size="lg">
-          <Link href="/ui">
-            Browse components
-            <ArrowRight />
-          </Link>
-        </Button>
+        <Link href="/ui" className={pillClass("default", "group")}>
+          Browse components
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </section>
   )

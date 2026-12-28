@@ -1,9 +1,9 @@
 ---
 title: Markets & live tracking
-description: Typed soccer markets, selections, and live won/lost for any bet, pushed as the match moves.
+description: Typed markets, selections, and live won/lost for any bet, pushed as the match moves.
 ---
 
-Soccer markets with a known meaning come typed: a friendly name per
+Markets with a known meaning come typed: a friendly name per
 market, and a decoded `side` and `point` on every line. A bet on one of
 them is a `Selection`, and the server tracks any selection live: won,
 lost or still open, how far along it is, and its count so far. It's the
@@ -12,7 +12,8 @@ same grading that settles bets, so what you show is what settles.
 <Callout type="info">
   Typed markets, `Selection`, `evaluate` and `progressAt` are available on
   every tier (they're types and pure functions). `selections.subscribe`
-  requires the **Business tier**. Since `0.5.0`.
+  requires the **Business tier**. Since `0.5.0` (soccer); basketball,
+  American football, ice hockey and baseball since `0.6.0`.
 </Callout>
 
 ## Soccer markets
@@ -33,8 +34,51 @@ same grading that settles bets, so what you show is what settles.
 Full-match markets settle on the 90 minutes: when a match goes to extra
 time they're decided at the end of normal time, and shootout goals never
 count. Booking points are yellow 1, red 2, and a player sent off counts 2
-in total (a second yellow isn't added on top), 90 minutes only. The
-catalog is exported as `SOCCER_MARKETS`.
+in total (a second yellow isn't added on top), 90 minutes only.
+
+## Basketball and American football markets
+
+The same names in both sports.
+
+| Name | Sides | Notes |
+|---|---|---|
+| `moneyline` | `home`, `away` | Full game, overtime included. A tie is a push |
+| `spread` | `home`, `away` | Full game, with `point` (the handicap for the side, `-5.5`) |
+| `totalPoints` | `over`, `under` | Full game, with `point` |
+| `firstHalfSpread` | `home`, `away` | First half, with `point` |
+| `firstHalfTotalPoints` | `over`, `under` | First half, with `point` |
+| `firstQuarterSpread` | `home`, `away` | First quarter, with `point` |
+| `firstQuarterTotalPoints` | `over`, `under` | First quarter, with `point` |
+
+## Ice hockey markets
+
+| Name | Sides | Notes |
+|---|---|---|
+| `moneyline` | `home`, `away` | Winner: overtime and shootout included |
+| `regulationResult` | `home`, `draw`, `away` | 60 minutes |
+| `puckLine` | `home`, `away` | 60 minutes, with `point` |
+| `puckLineInclOvertime` | `home`, `away` | Overtime and shootout included, with `point` |
+| `totalGoals` | `over`, `under` | 60 minutes, with `point` |
+| `totalGoalsInclOvertime` | `over`, `under` | Overtime and shootout included, with `point` |
+| `firstPeriodResult` | `home`, `draw`, `away` | First period |
+| `firstPeriodTotalGoals` | `over`, `under` | First period, with `point` |
+
+A shootout counts one goal for its winner.
+
+## Baseball markets
+
+| Name | Sides | Notes |
+|---|---|---|
+| `moneyline` | `home`, `away` | Extra innings included. Void if the game ends before 5 innings |
+| `runLine` | `home`, `away` | With `point`. Void before 9 innings (8½ when the home side leads) |
+| `totalRuns` | `over`, `under` | With `point`. Void before 9 innings (8½ when the home side leads) |
+
+The match's sport says which catalog a name belongs to: `moneyline` on an
+NBA game is the basketball one. Every sport's catalog is in `MARKETS`
+(`MARKETS.soccer`, `MARKETS["ice-hockey"]`...), and each one is also
+exported on its own (`SOCCER_MARKETS`, `BASKETBALL_MARKETS`...). `MarketKey`
+is a name in any sport, `MARKET_KEYS` all of them. When a game's feed stops at
+the end of regulation with the score level, full-game markets are a push.
 
 ## Typed markets: `marketsByName`
 
@@ -66,9 +110,9 @@ codes:
 ```ts
 type Selection = {
   matchId: string;
-  market: "totalGoals" | "btts" | /* ...every catalog name */;
+  market: "totalGoals" | "btts" | "spread" | /* ...every catalog name */;
   side: /* the market's sides, e.g. "over" | "under" */;
-  point?: number | null; // required for totals
+  point?: number | null; // required for totals and spreads
 };
 
 const bet: Selection = { matchId, market: "totalGoals", side: "under", point: 2.5 };
@@ -83,6 +127,9 @@ import { selectionOf } from "@mrdoge/client";
 
 selectionOf(matchId, "SOCCER_UNDER_OVER", "U", 2.5);
 // { matchId, market: "totalGoals", side: "under", point: 2.5 }
+
+selectionOf(matchId, "BASKETBALL_MATCH_RESULT_HANDICAP", "2", 5.5);
+// { matchId, market: "spread", side: "away", point: 5.5 }
 ```
 
 ## `selections.subscribe`
@@ -133,8 +180,8 @@ type Evaluation = {
   /** Decided result; null while the bet is still open. */
   state: "won" | "lost" | "push" | null;
   /** How far along, 0..1: the count toward the line for totals, half per
-   *  side that scored for BTTS, the share of the period played for results
-   *  and double chance. 1 once decided. */
+   *  side that scored for BTTS, the share of the period played for results,
+   *  double chance and spreads. 1 once decided. */
   progress: number;
   /** How it stands right now, decided or not. */
   trend: "winning" | "losing" | "push";
@@ -148,11 +195,12 @@ type Evaluation = {
 An evaluation is `null` before kickoff and while a match has no stats yet.
 Over/under bets are decided as soon as the line is passed (an over wins,
 an under loses), BTTS "yes" as soon as both teams have scored, and
-everything else at the end of its period.
+everything else at the end of its period (a hockey `totalGoals` once the
+third period ends, even if the game goes to overtime).
 
 ### Time fills: `progressAt`
 
-Results and double chance fill with the match clock, which moves every
+Soccer results and double chance fill with the match clock, which moves every
 second while nothing changes. Pushes come when the state, trend or count
 changes, or the fill moves another 5%; in between, render
 `progressAt(evaluation)` instead of `evaluation.progress`:

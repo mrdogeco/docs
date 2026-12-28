@@ -1,9 +1,9 @@
 import Link from "next/link"
 
-import { Button } from "@/components/ui/button"
 import { bungee } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { GithubStarButton } from "./github-star-button"
+import { pillClass } from "./pill"
 import { AgentActions } from "./agent-actions"
 import { AgentTerminal } from "./agent-terminal"
 import Grainient from "./grainient"
@@ -58,12 +58,12 @@ export function SdkHero() {
           <AgentActions tone="light" className="mt-8" />
 
           {/* Phones: edge to edge, square corners (the section's px-3 is cancelled out). */}
-          <AgentTerminal className="-mx-3 mt-10 w-auto max-w-3xl self-stretch rounded-none border-x-0 sm:mx-0 sm:w-full sm:self-center sm:rounded-xl sm:border-x" />
+          <AgentTerminal className="-mx-3 mt-10 w-auto self-stretch rounded-none border-x-0 sm:mx-0 sm:w-full sm:self-center sm:rounded-xl sm:border-x" />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild variant="ghost" className="rounded-full text-black hover:bg-black/5">
-              <Link href="/docs">Read the docs</Link>
-            </Button>
+            <Link href="/docs" className={pillClass("light")}>
+              Read the docs
+            </Link>
             <GithubStarButton />
           </div>
         </div>

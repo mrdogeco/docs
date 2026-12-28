@@ -92,8 +92,8 @@ type Market = {
   betType: string;
   /** Localized market name, e.g. "Match Result". */
   displayName: string;
-  /** Catalog name for soccer markets with a known meaning ("totalGoals", "btts"...); null otherwise. Since 0.5.0. */
-  name?: SoccerMarketKey | null;
+  /** Catalog name for markets with a known meaning ("totalGoals", "btts", "spread"...); null otherwise. Since 0.5.0 (soccer), 0.6.0 (other sports). */
+  name?: MarketKey | null;
   lines: Line[];
 };
 

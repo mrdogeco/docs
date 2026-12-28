@@ -76,7 +76,7 @@ export function SdkQuickstart() {
         </p>
       </div>
 
-      <div className="mx-auto mt-8 max-w-3xl">
+      <div className="mt-8">
         <Tabs items={["With your agent", "By hand"]}>
           <Tab value="With your agent">
             <div className="flex flex-col gap-5">

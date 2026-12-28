@@ -2,8 +2,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { PhoneMockup } from "./phone-mockup"
+import { pillClass } from "./pill"
 
 // Same screenshot + phone-mockup treatment as mrdoge-ai's own landing page
 // (components/marketing/app-showcase.tsx): proof that this is a real,
@@ -12,7 +12,7 @@ import { PhoneMockup } from "./phone-mockup"
 // mrdoge.ai, not here) and links out to the app itself instead.
 export function SdkAppShowcase() {
   return (
-    <section className="relative mx-auto w-full max-w-5xl overflow-hidden px-6 py-16">
+    <section className="relative mx-auto w-full max-w-5xl px-6 py-16">
       <div className="flex flex-col gap-3 text-center">
         <span className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
           A live showcase
@@ -26,34 +26,22 @@ export function SdkAppShowcase() {
         </p>
       </div>
 
-      <div className="relative mx-auto mt-14 w-[min(460px,86vw)]">
-        <div aria-hidden className="absolute -inset-x-12 inset-y-6 rounded-full bg-[#EC4899]/25 blur-3xl" />
-        <div
-          className="relative aspect-[9/15] overflow-hidden"
-          style={{
-            maskImage: "linear-gradient(to bottom, black 60%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 100%)",
-          }}
-        >
-          <PhoneMockup className="absolute inset-x-0 top-0 w-full">
-            <Image
-              src="/assets/mrdoge-app-screenshot.png"
-              alt="Mr. Doge app: live match discovery screen"
-              fill
-              sizes="(max-width: 768px) 86vw, 460px"
-              className="object-contain object-top"
-            />
-          </PhoneMockup>
-        </div>
-      </div>
+      {/* The whole phone, its own shadow only: the screenshot is the same 9:19.5 as the frame. */}
+      <PhoneMockup className="mx-auto mt-14 w-[min(320px,78vw)]">
+        <Image
+          src="/assets/mrdoge-app-match.png"
+          alt="Mr. Doge app: a match's AI predictions, the Mr. Doge pick and recommendations, both won"
+          fill
+          sizes="(max-width: 768px) 78vw, 320px"
+          className="object-cover"
+        />
+      </PhoneMockup>
 
       <div className="mt-10 flex justify-center">
-        <Button asChild variant="outline" size="lg">
-          <Link href="https://mrdoge.ai" target="_blank" rel="noopener noreferrer">
-            Try the app
-            <ArrowRight />
-          </Link>
-        </Button>
+        <Link href="https://mrdoge.ai" target="_blank" rel="noopener noreferrer" className={pillClass("default", "group")}>
+          Try the app
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </section>
   )

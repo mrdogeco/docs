@@ -3,10 +3,31 @@ title: Changelog
 description: What changed in each SDK release.
 ---
 
-Releases are additive unless a section says otherwise: so far the only
-rename is the American football and ice hockey sport names in 0.5.3. The
+Releases are additive unless a section says otherwise: the American
+football and ice hockey sport names in 0.5.3, and the soccer-only catalog
+names in 0.6.0. The
 packages are released together (`@mrdoge/protocol`, `@mrdoge/http`,
 `@mrdoge/client`, `@mrdoge/node`, `@mrdoge/react`).
+
+## 0.6.0
+
+**Typed markets and live tracking for basketball, American football, ice
+hockey and baseball.** See [Markets & live tracking](/docs/reference/live-tracking).
+
+- `Market.name` and `Line.side` / `Line.point` on their main markets:
+  `moneyline`, `spread`, `totalPoints` (basketball, American football, with
+  first half and first quarter), `puckLine`, `totalGoals`,
+  `regulationResult` and their overtime variants (ice hockey), `runLine`,
+  `totalRuns` (baseball).
+- Spread lines carry the handicap for their side in `point` (`-5.5`).
+- `selections.subscribe` and `evaluate` track them live, with the same
+  rules as settlement.
+- `MARKETS` (every sport's catalog, soccer included), `MarketKey` (a name
+  in any sport), `MARKET_KEYS`, `marketOf(sysname)` and
+  `marketSpec(sport, name)`.
+- **Removed:** `SoccerMarketKey` and `SOCCER_MARKET_KEYS`. Use `MarketKey`
+  and `MARKET_KEYS` (or `keyof typeof SOCCER_MARKETS` for soccer only).
+  `SOCCER_MARKETS` stays, like every sport's catalog.
 
 ## 0.5.3
 
