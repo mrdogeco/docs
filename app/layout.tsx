@@ -6,6 +6,7 @@ import { siteMetadata } from "@/lib/seo";
 import { organizationJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { JsonLd } from "@/components/json-ld";
 import { RedditPixel } from "@/components/reddit-pixel";
+import { GoogleTag } from "@/components/google-tag";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -45,6 +46,7 @@ export default function RootLayout({
         <RootProvider>{children}</RootProvider>
         <Analytics />
         <RedditPixel />
+        <GoogleTag />
       </body>
     </html>
   );
