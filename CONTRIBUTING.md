@@ -4,7 +4,7 @@ Thanks for considering a contribution.
 
 ## Reporting issues
 
-- Bugs in a component, hook, or the docs site → [open an issue](https://github.com/mrdogeco/docs/issues).
+- Bugs in a component, hook, the docs or any page of the site → [open an issue](https://github.com/mrdogeco/docs/issues).
 - Security vulnerabilities → email support@mrdoge.co privately, do **not** open a public issue.
 
 ## Building locally
@@ -23,6 +23,10 @@ registry/mrdoge-ui/   Component and hook source: the actual registry
 registry.json         Catalogs every registry item (deps, files, type)
 public/r/             Built registry JSON, served to `shadcn add`
 content/docs/         MDX docs (ui/ and (sdk)/ roots)
+content/blog/         Blog posts (MDX)
+content/legal/        Terms and privacy (MDX)
+app/                  Next.js routes: home, pricing, compare, about,
+                      faqs, blog, llms.txt, raw Markdown, OG images
 lib/mrdoge-adapters/   Real @mrdoge/protocol-typed mappers, one per
                        component/hook, shown on each doc page
 components/docs/      Docs-site-only glue (demos, sample data), never
