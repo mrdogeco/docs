@@ -83,9 +83,9 @@ export function statsToStatsListEntries(stats: MatchStats | null | undefined): S
     // at-bat, not a per-team count. They don't fit a home/away comparison
     // row. American football, ice hockey, and handball have no
     // sport-specific fields in the protocol at all yet.
-    case "american_football":
+    case "american-football":
     case "baseball":
-    case "ice_hockey":
+    case "ice-hockey":
     case "handball":
       return []
 

@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@mrdoge/client':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: ^0.5.3
+        version: 0.5.3
       '@mrdoge/node':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: ^0.5.3
+        version: 0.5.3
       '@mrdoge/protocol':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: ^0.5.3
+        version: 0.5.3
       '@mrdoge/react':
-        specifier: ^0.3.0
-        version: 0.3.0(react@19.2.4)
+        specifier: ^0.5.3
+        version: 0.5.3(react@19.2.4)
       '@vercel/analytics':
         specifier: ^1.5.0
         version: 1.6.1(next@16.2.12(@babel/core@7.29.7)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
@@ -752,21 +752,21 @@ packages:
       '@cfworker/json-schema':
         optional: true
 
-  '@mrdoge/client@0.5.0':
-    resolution: {integrity: sha512-omhyP5cBiTAYvSuWhSeYZ8ENmufefa/netvzLzR1Vohf5yD9SJjbSxglUBo3JcrUQgXBjA0rpsfGq91oo50O2A==}
+  '@mrdoge/client@0.5.3':
+    resolution: {integrity: sha512-A8AcNB7H0UxD6bJWZEgU8zUb8r1D+ZBCHR6gLyYOw0XdVHA/9yKUZGaJsVBk64TOMLikuR5YXwtOJjsaDEFt4A==}
 
-  '@mrdoge/http@0.5.0':
-    resolution: {integrity: sha512-0ayfU1jZaeXYrAYzeNoxMmSyCm86O3Ay4JH6mArlNaPvy0MtvhMhldgbD/4SeUeyin7wjNDcKqXUcfsJn1o9lg==}
+  '@mrdoge/http@0.5.3':
+    resolution: {integrity: sha512-qyjaW/k9mwQ/LCy4cypSD6S2yQ9ZpLfqWAy8cosXncsZztB+B6hYA1Oe1K991QOP382z9A835+hQF2GRV8OAbw==}
 
-  '@mrdoge/node@0.5.0':
-    resolution: {integrity: sha512-NdVn8VIb063OHLqzKUXv7rS2a1hYtJsJ9YkVLriPkbZBdGKqRFq1MxnKMQQxJ07HNY0xNyp1gcep3JXIWMjs2g==}
+  '@mrdoge/node@0.5.3':
+    resolution: {integrity: sha512-TCtHt5eGMUqm4zSs/HsYZkqEBVmoLaQMHWkouzcjLS+kE2P+2iyVfPzh8Mp23Rm/KOyG6HV5wvrhuMUYhxTyjw==}
     engines: {node: '>=18'}
 
-  '@mrdoge/protocol@0.5.0':
-    resolution: {integrity: sha512-0GuCJRZd8CBlls/+zGnysi8ApoTxI/Ubl5Y0kFEZsMPK9URQ2BI3ctoh7Br9PXZB9ajfOTsZf+FPCRI3fNWycg==}
+  '@mrdoge/protocol@0.5.3':
+    resolution: {integrity: sha512-pTcDKUJeGWwunJxkCwPBu3NFda3IlpFWTscHUTVqM/B1sIVuHEcXCEZYAaUb5fcaGoIqfzVQRS4+khhDN6sqZA==}
 
-  '@mrdoge/react@0.3.0':
-    resolution: {integrity: sha512-0F5cCIy+BHivZ6yc9oWtVCwKSbatmWL96YnbimSboTm6guQLbBB5N0kxZXGU6yjpPquev5LKeuvxgCcyG0rSuw==}
+  '@mrdoge/react@0.5.3':
+    resolution: {integrity: sha512-84Lx1a9dRXM1RwFTRv9wcMA4U31XzZoQ5b1GIxbhwwd95Z+UaGCg7jRlbVJ6TEUqit34jchymJE8HYsrtSG63A==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
@@ -5839,33 +5839,33 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mrdoge/client@0.5.0':
+  '@mrdoge/client@0.5.3':
     dependencies:
-      '@mrdoge/http': 0.5.0
-      '@mrdoge/protocol': 0.5.0
+      '@mrdoge/http': 0.5.3
+      '@mrdoge/protocol': 0.5.3
 
-  '@mrdoge/http@0.5.0':
+  '@mrdoge/http@0.5.3':
     dependencies:
-      '@mrdoge/protocol': 0.5.0
+      '@mrdoge/protocol': 0.5.3
 
-  '@mrdoge/node@0.5.0':
+  '@mrdoge/node@0.5.3':
     dependencies:
-      '@mrdoge/http': 0.5.0
-      '@mrdoge/protocol': 0.5.0
+      '@mrdoge/http': 0.5.3
+      '@mrdoge/protocol': 0.5.3
       ws: 8.21.1
       zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@mrdoge/protocol@0.5.0':
+  '@mrdoge/protocol@0.5.3':
     dependencies:
       zod: 3.25.76
 
-  '@mrdoge/react@0.3.0(react@19.2.4)':
+  '@mrdoge/react@0.5.3(react@19.2.4)':
     dependencies:
-      '@mrdoge/client': 0.5.0
-      '@mrdoge/protocol': 0.5.0
+      '@mrdoge/client': 0.5.3
+      '@mrdoge/protocol': 0.5.3
       react: 19.2.4
 
   '@napi-rs/wasm-runtime@1.2.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':

@@ -3,10 +3,25 @@ title: Changelog
 description: What changed in each SDK release.
 ---
 
-Every release so far is additive: nothing was renamed or removed, so
-existing code keeps working on newer versions. The packages are released
-together (`@mrdoge/protocol`, `@mrdoge/http`, `@mrdoge/client`,
-`@mrdoge/node`), with `@mrdoge/react` on its own version line.
+Releases are additive unless a section says otherwise: so far the only
+rename is the American football and ice hockey sport names in 0.5.3. The
+packages are released together (`@mrdoge/protocol`, `@mrdoge/http`,
+`@mrdoge/client`, `@mrdoge/node`, `@mrdoge/react`).
+
+## 0.5.3
+
+**Rename: American football and ice hockey.** `stats.sport` and the
+`SportName` type now use `"american-football"` and `"ice-hockey"`, the names
+`match.sport.name` already had (they were `"american_football"` and
+`"ice_hockey"`). Stats for these two sports were missing before this
+release, and filtering with the old spelling returned no matches.
+
+- `match.sport.name` (and a team's `sport.name`) is typed `SportName`
+  instead of `string`, so comparisons autocomplete and typos fail to
+  compile.
+- The `sports` filters take `SportName[]`: an unknown name, including the
+  old underscore spelling, is rejected with `invalid_params` instead of
+  returning nothing.
 
 ## 0.5.0 (`@mrdoge/react` 0.3.0)
 

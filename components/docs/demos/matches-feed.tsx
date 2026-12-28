@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import type { Match } from "@mrdoge/protocol"
+import type { Match, SportName } from "@mrdoge/protocol"
 import { cn } from "@/lib/utils"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { EntityImage } from "@/registry/mrdoge-ui/entity-image/entity-image"
@@ -13,7 +13,7 @@ import { matchToMatchCardProps } from "@/lib/mrdoge-adapters/match-card"
 
 export interface MatchesFeedProps {
   /** Restrict to specific sports, e.g. ["soccer"]. Omit for all sports. */
-  sports?: string[]
+  sports?: SportName[]
   className?: string
 }
 
@@ -35,7 +35,7 @@ function RegionMatches({
   timezone,
 }: {
   regionId: number
-  sports?: string[]
+  sports?: SportName[]
   date: string
   timezone: string
 }) {

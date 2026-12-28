@@ -22,7 +22,7 @@ const { data, pagination } = await mrdoge.matches.list({
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `sports` | `string[]` | One or more of `"soccer"`, `"basketball"`, `"american_football"`, `"baseball"`, `"ice_hockey"`, `"volleyball"`, `"handball"`, `"tennis"` |
+| `sports` | `SportName[]` | One or more of `"soccer"`, `"basketball"`, `"american-football"`, `"baseball"`, `"ice-hockey"`, `"volleyball"`, `"handball"`, `"tennis"` |
 | `competitionIds` | `number[]` | Filter to one or more competitions |
 | `regionIds` | `number[]` | Filter to one or more regions |
 | `teamIds` | `number[]` | Filter to matches involving any of the listed teams |
@@ -98,7 +98,7 @@ const trending = await mrdoge.matches.trending({
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `sports` | `string[]` | Optional, defaults to all sports |
+| `sports` | `SportName[]` | Optional, defaults to all sports |
 | `status` | `MatchStatus[]` | Optional |
 | `limit` | `number` | Max 50, default 5 |
 | `select` | `MatchSelect` | Field selector |
@@ -121,7 +121,7 @@ const results = await mrdoge.matches.search({
 | Field | Type | Notes |
 |-------|------|-------|
 | `query` | `string` | Min 2 chars |
-| `sports` | `string[]` | Optional, narrow by one or more sports |
+| `sports` | `SportName[]` | Optional, narrow by one or more sports |
 | `status` | `MatchStatus[]` | Optional |
 | `limit` | `number` | Max 20 |
 | `select` | `MatchSelect` | Field selector |
@@ -157,7 +157,7 @@ await sub.cancel();
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `sports` | `string[]` | Optional |
+| `sports` | `SportName[]` | Optional |
 | `regionIds` | `number[]` | Optional |
 | `competitionIds` | `number[]` | Optional |
 | `select` | `MatchSelect` | Field selector, applies to snapshot AND every delta |
@@ -214,7 +214,7 @@ const snapshot = await mrdoge.matches.getLive({ sports: ["soccer"] });
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `sports` | `string[]` | Optional |
+| `sports` | `SportName[]` | Optional |
 | `regionIds` | `number[]` | Optional |
 | `competitionIds` | `number[]` | Optional |
 | `select` | `MatchSelect` | Field selector |
@@ -238,8 +238,8 @@ type Match = {
 };
 
 type SportName =
-  | "soccer" | "basketball" | "american_football" | "baseball"
-  | "ice_hockey" | "volleyball" | "handball" | "tennis";
+  | "soccer" | "basketball" | "american-football" | "baseball"
+  | "ice-hockey" | "volleyball" | "handball" | "tennis";
 ```
 
 ### Where are the markets?
@@ -400,7 +400,7 @@ emit baseball events today.
 
 ```ts
 type IceHockeyStats = {
-  sport: "ice_hockey";
+  sport: "ice-hockey";
   clock: Clock | null;
   periods?: Period[];                       // per-period scores
   homeScore: number; awayScore: number;     // goals
@@ -438,7 +438,7 @@ type HandballStats = {
 
 ```ts
 type AmericanFootballStats = {
-  sport: "american_football";
+  sport: "american-football";
   clock: Clock | null;
   periods?: Period[];                       // per-quarter scores
   homeScore: number; awayScore: number;     // total points

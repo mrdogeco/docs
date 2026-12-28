@@ -26,7 +26,7 @@ for (const region of regions) {
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `sports` | `string[]` | Filter by one or more sports |
+| `sports` | `SportName[]` | Filter by one or more sports |
 | `status` | `MatchStatus[]` | Only regions with matches in this status |
 | `date` / `startDate` / `endDate` | `string` | Date filter |
 | `timezone` | `string` | IANA timezone |
@@ -71,7 +71,7 @@ for (const c of competitions) {
 | Field | Type | Notes |
 |-------|------|-------|
 | `regionIds` | `number[]` | Filter to one or more regions |
-| `sports` | `string[]` | Filter by one or more sports |
+| `sports` | `SportName[]` | Filter by one or more sports |
 | `status` | `MatchStatus[]` | Match phase |
 | `date` / `startDate` / `endDate` | `string` | Date filter |
 | `timezone` | `string` | IANA timezone |
